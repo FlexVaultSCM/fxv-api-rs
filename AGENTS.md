@@ -46,9 +46,9 @@ Deliberate differences from the CLI-side structs (which are serialize-only):
 - Paths in payloads are `/`-separated, normalized by the CLI on every platform.
 - `-progress` kinds and `update_frequency_seconds`/`sequence` are reserved for future JSONL streaming; the CLI never emits them today (`json-l` is `unimplemented!()`).
 
-## JSON-capable commands (as of fxv-core 2026-08)
+## JSON-capable commands
 
-`status`, `history`, `changeinfo`, `init`, `login`, `logout`, `upgrade`, `user add/edit/deactivate`, `sync`, `goto`, `resolve`, `revert`, `doctor` (and `doctor bundle`, same `doctor` kind), plus the `error` envelope. **Not** JSON-capable: `publish`, `snapshot`, `diff`, `clone`, `branch`, `repo *`, `util *`.
+A command is JSON-capable when its payload is in the envelope schema's payload `oneOf` (`schemas/envelope.schema.json`). fxv-core's `crates/fxv_cli/schemas/` is the source of truth and this repo's copy can lag it, so compare the two before calling a command unsupported. Don't keep a list of commands here; it goes stale.
 
 ## Build & style
 
