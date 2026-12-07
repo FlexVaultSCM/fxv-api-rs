@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:fxv:schema:trigger-list:v1",
+  "title": "fxv trigger list command payload",
+  "description": "Payload schema for the `fxv trigger list` command's JSON output.",
+  "type": "object",
+  "required": [
+    "triggers"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "triggers": {
+      "type": "array",
+      "description": "Every trigger defined in the workspace's trigger files, ordered by event (pre-publish, post-publish, pre-snapshot, post-sync) and then as the files define them. A trigger defined for several events has one entry per event.",
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "event",
+          "status"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "The trigger's name, as its definition gives it."
+          },
+          "event": {
+            "$ref": "#/$defs/event"
+          },
+          "command": {
+            "type": "string",
+            "description": "The command the trigger runs on this machine, as an approval prompt shows it. Absent when the status is 'command-not-resolved'."
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "approved",
+              "changed-since-approval",
+              "approved-by-earlier-version",
+              "not-approved",
+              "command-not-resolved"
+            ],
+            "description": "Whether a publish runs the trigger without asking. 'approved': it does. 'changed-since-approval': the trigger, or a file it runs, changed after it was approved. 'approved-by-earlier-version': approved by a version of fxv that recorded no fingerprint, which a publish asks about again. 'not-approved': never approved here. 'command-not-resolved': the definition gives no command that can run on this machine, so it can't be approved, and a publish fails on it."
+          },
+          "error": {
+            "type": "string",
+            "description": "Why the command could not be resolved. Present only when the status is 'command-not-resolved'."
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "event": {
+      "type": "string",
+      "enum": [
+        "pre-publish",
+        "post-publish",
+        "pre-snapshot",
+        "post-sync"
+      ],
+      "description": "The event the trigger is defined for."
+    }
+  }
+}
