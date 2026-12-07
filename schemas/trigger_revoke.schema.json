@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:fxv:schema:trigger-revoke:v1",
+  "title": "fxv trigger revoke command payload",
+  "description": "Payload schema for the `fxv trigger revoke` command's JSON output.",
+  "type": "object",
+  "required": [
+    "name",
+    "revoked"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "The trigger name given to the command."
+    },
+    "revoked": {
+      "type": "boolean",
+      "description": "Whether an approval of the trigger was removed. False when it had none, in which case nothing was written."
+    }
+  }
+}

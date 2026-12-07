@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:fxv:schema:trigger-approve:v1",
+  "title": "fxv trigger approve command payload",
+  "description": "Payload schema for the `fxv trigger approve` command's JSON output.",
+  "type": "object",
+  "required": [
+    "approved"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "approved": {
+      "type": "array",
+      "description": "Each trigger definition the command covered, one entry per event, in the order `fxv trigger list` shows them. Empty when '--all' is given and no triggers are defined.",
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "event",
+          "command",
+          "already_approved"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "The trigger's name, as its definition gives it."
+          },
+          "event": {
+            "type": "string",
+            "enum": [
+              "pre-publish",
+              "post-publish",
+              "pre-snapshot",
+              "post-sync"
+            ],
+            "description": "The event the approved definition is for."
+          },
+          "command": {
+            "type": "string",
+            "description": "The command the approval covers, as an approval prompt shows it. A change to it, or to a file it runs, needs approving again."
+          },
+          "already_approved": {
+            "type": "boolean",
+            "description": "True when the trigger was already approved with this command, in which case nothing was recorded for it."
+          }
+        }
+      }
+    }
+  }
+}
