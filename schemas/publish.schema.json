@@ -42,6 +42,39 @@
       "type": "integer",
       "minimum": 0,
       "description": "The bytes the publish staged: compressed, and only content the published repository did not already hold."
+    },
+    "trigger_output": {
+      "type": "array",
+      "description": "What each trigger that ran printed, in the order they ran: the pre-publish triggers, then the post-publish ones.",
+      "items": {
+        "type": "object",
+        "required": [
+          "trigger_name",
+          "event",
+          "stdout",
+          "stderr"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "trigger_name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "event": {
+            "type": "string",
+            "enum": [
+              "pre-publish",
+              "post-publish"
+            ]
+          },
+          "stdout": {
+            "type": "string"
+          },
+          "stderr": {
+            "type": "string"
+          }
+        }
+      }
     }
   }
 }
