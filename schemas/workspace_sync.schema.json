@@ -49,7 +49,7 @@
     },
     "trigger_output": {
       "type": "array",
-      "description": "What each post-sync trigger that ran printed, in the order they ran. Every kind but doctor-reset-sync runs post-sync triggers when it writes files or moves to another revision and leaves no conflicts, and a resume only when it finishes the interrupted command. Omitted when none printed anything.",
+      "description": "What each post-sync trigger that ran printed, in the order they ran. Every kind but doctor-reset-sync runs post-sync triggers when it writes files or moves to another revision, and a resume only when it finishes the interrupted command. Omitted when none printed anything.",
       "items": {
         "type": "object",
         "required": [
