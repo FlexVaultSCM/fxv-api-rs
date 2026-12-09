@@ -31,7 +31,6 @@
             "enum": [
               "pre-publish",
               "post-publish",
-              "pre-snapshot",
               "post-sync"
             ],
             "description": "The event the approved definition is for."

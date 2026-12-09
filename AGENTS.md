@@ -12,7 +12,7 @@ History: v0.1 of this crate was a hand-designed mock workspace API (`WorkspaceAp
 
 The structs in `src/v1/` are **duplicated by hand** from `fxv-core`:
 
-- `fxv-core/crates/fxv_cli/src/view/{json_envelope,commit_info_json,status,history_json,change_info_json,doctor,init,login,logout,manage_user,workspace_sync}.rs`
+- `fxv-core/crates/fxv_cli/src/view/{json_envelope,commit_info_json,status,history_json,change_info_json,doctor,init,login,logout,manage_user,trigger,workspace_sync}.rs`
 - `fxv-core/crates/fxv_cli_ux/src/{author_resolver,import_info}.rs` (`AuthorDisplayInfo`, `ImportInfoDisplay`)
 
 `schemas/*.schema.json` is likewise a copy of `fxv-core/crates/fxv_cli/schemas/`. **Any change to the CLI's JSON output must be mirrored here, and vice versa**, until fxv-core is converted to depend on this crate (planned, not started). Both repos validate against their own schema copy in tests, so drift shows up as a test failure on whichever side changed — but only if the schemas are re-copied. When syncing, copy the schema files verbatim.
@@ -20,7 +20,7 @@ The structs in `src/v1/` are **duplicated by hand** from `fxv-core`:
 Deliberate differences from the CLI-side structs (which are serialize-only):
 
 - Everything here also derives `Deserialize`, `Debug`, `Clone`, `PartialEq`.
-- CLI `&'static str` fields are real enums here: `common::CommitType`, `user::UserAction`, `change_info::FileChangeAction`, `doctor::DoctorCheckStatus`. `ProgramMetadata.name/version` are `String`, and `MessageEnvelope.version` is a `MessageVersion` that parses the CLI's `"major.minor"` string.
+- CLI `&'static str` fields are real enums here: `common::CommitType`, `user::UserAction`, `change_info::FileChangeAction`, `doctor::DoctorCheckStatus`, `trigger::TriggerEvent`. `ProgramMetadata.name/version` are `String`, and `MessageEnvelope.version` is a `MessageVersion` that parses the CLI's `"major.minor"` string.
 - `Vec` fields the CLI omits when empty carry `#[serde(default)]` so they parse back.
 
 ## Layout
@@ -29,6 +29,7 @@ Deliberate differences from the CLI-side structs (which are serialize-only):
 - `src/v1/envelope.rs` — `OutputEnvelope<T>`/`MessageEnvelope<T>`/`ProgramMetadata`, `ErrorJson`, `ExitCode` (the named codes `fxv_cli::ExitCode` commits to, anything else as `Other`), and `parse_output<T>()` which discriminates success from `kind == "error"`. Also `#[cfg(test)] test_support` with the schema validator used by every module's tests, which registers every file in `schemas/` under its `$id`.
 - `src/v1/common.rs` — shared payload types (`CommitRefJson`, `CommitInfoJson`, `AuthorDisplayInfo`, `ImportInfoDisplay`, `FileStatusJson`, `ChangeKind`, `ConflictState`/`ConflictKind`) matching `common.schema.json`'s `$defs`.
 - `src/v1/{status,history,change_info,doctor,init,login,logout,upgrade,user,workspace_sync}.rs` — one module per command payload. `workspace_sync` is shared by the kinds `sync`/`goto`/`resolve`/`revert`.
+- `src/v1/trigger.rs` - `TriggerOutputJson`, what one trigger printed, carried by `workspace_sync` (and by `publish`, which has a schema but no Rust mirror yet).
 - `src/v1/broker_error.rs` — detail riding in `error_data` under kind `broker-error` when a brokered operation fails; `client_upgrade_required` comes with exit code 94.
 - `src/v1/interrupted_sync.rs` — the other payload that is never a top-level message. It rides in an error envelope's `error_data` at exit code 98, under its own kind and version.
 - `tests/fixtures/*.json` + `tests/fixture_test.rs` — envelopes captured from a real `fxv` binary, parsed with the typed structs.
