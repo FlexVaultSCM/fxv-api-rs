@@ -11,7 +11,7 @@
   "properties": {
     "triggers": {
       "type": "array",
-      "description": "Every trigger defined in the workspace's trigger files, ordered by event (pre-publish, post-publish, pre-snapshot, post-sync) and then as the files define them. A trigger defined for several events has one entry per event.",
+      "description": "Every trigger defined in the workspace's trigger files, ordered by event (pre-publish, post-publish, post-sync) and then as the files define them. A trigger defined for several events has one entry per event.",
       "items": {
         "type": "object",
         "required": [
@@ -57,7 +57,6 @@
       "enum": [
         "pre-publish",
         "post-publish",
-        "pre-snapshot",
         "post-sync"
       ],
       "description": "The event the trigger is defined for."

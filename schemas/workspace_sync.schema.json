@@ -46,6 +46,38 @@
       "items": {
         "type": "string"
       }
+    },
+    "trigger_output": {
+      "type": "array",
+      "description": "What each post-sync trigger that ran printed, in the order they ran. Every kind but doctor-reset-sync runs post-sync triggers when it writes files or moves to another revision and leaves no conflicts, and a resume only when it finishes the interrupted command. Omitted when none printed anything.",
+      "items": {
+        "type": "object",
+        "required": [
+          "trigger_name",
+          "event",
+          "stdout",
+          "stderr"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "trigger_name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "event": {
+            "type": "string",
+            "enum": [
+              "post-sync"
+            ]
+          },
+          "stdout": {
+            "type": "string"
+          },
+          "stderr": {
+            "type": "string"
+          }
+        }
+      }
     }
   }
 }

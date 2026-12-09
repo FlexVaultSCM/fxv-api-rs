@@ -9,8 +9,8 @@
 //! Deliberate differences from the CLI-side structs, which are serialize-only:
 //! - Every type here also derives `Deserialize`, `Debug`, `Clone`, and `PartialEq`.
 //! - `&'static str` fields became real enums: [`common::CommitType`], [`user::UserAction`],
-//!   [`change_info::FileChangeAction`], [`doctor::DoctorCheckStatus`]; `ProgramMetadata`'s `name`/`version` became
-//!   `String`.
+//!   [`change_info::FileChangeAction`], [`doctor::DoctorCheckStatus`], [`trigger::TriggerEvent`]; `ProgramMetadata`'s
+//!   `name`/`version` became `String`.
 //! - `message.version` is an [`envelope::MessageVersion`] that parses the CLI's `"major.minor"` string, rather than the
 //!   CLI's write-only equivalent.
 
@@ -25,6 +25,7 @@ pub mod interrupted_sync;
 pub mod login;
 pub mod logout;
 pub mod status;
+pub mod trigger;
 pub mod upgrade;
 pub mod user;
 pub mod workspace_sync;
